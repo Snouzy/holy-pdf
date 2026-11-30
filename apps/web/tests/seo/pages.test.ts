@@ -79,7 +79,7 @@ describe("built pages", () => {
   });
 
   it.each(pages)("$path glues its title emoji to the last word", ({ html }) => {
-    expect(first(html, /<h1[^>]*>([\s\S]*?)<\/h1>/)).toMatch(/[^\s>](?:&nbsp;|\u00a0)<span class="emoji" aria-hidden="true">[^<]+<\/span>\s*$/);
+    expect(first(html, /<h1[^>]*>([\s\S]*?)<\/h1>/)).toMatch(/[^\s>](?:&nbsp;|\u00a0)(?:<span class="emoji" aria-hidden="true">[^<]+<\/span>|<svg class="emoji"[^>]*aria-hidden="true"[^>]*>[\s\S]*?<\/svg>)\s*$/);
   });
 
   it.each(pages.filter(({ path }) => path.split("/").length === 3))("$path names Holy PDF in its breadcrumb", ({ html }) => {
