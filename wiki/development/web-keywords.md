@@ -99,3 +99,17 @@ Live mobile SERPs in Brazil were checked independently for `como censurar pdf`, 
 The article uses a language-neutral shared hero and new desktop and mobile screenshots captured from the live pt-BR product with a synthetic PDF. The responsive screenshots contain two real redaction zones and no customer data; the mobile variant keeps the runtime labels readable at 390 px. The guide cites the current product specification, the MCTI tarjamento guide, PortosRio's redaction warning, and Adobe's separate sanitization guidance.
 
 Spanish is not yet present in `languages`, the content collections, or `origin/main`; no Spanish article was added to an obsolete branch. Its catch-up remains blocked on the locale integration rather than being filled with a translation artifact.
+
+### 30 November 2026 — damaged-PDF repair guides
+
+The repair tool remains the transactional owner in each live locale. The `repair-pdf.md` guide family owns the diagnostic workflow: obtain a clean source when possible, decide whether structural repair is appropriate, rebuild the readable content, then verify the downloaded copy.
+
+| Market | Tool owner | Guide | Evidence used for the guide |
+|---|---|---|---|
+| France | `/fr/reparer-pdf` | `/fr/guides/reparer-un-fichier-pdf-endommage` | DataForSEO on 23 November: `réparer pdf`, 720 monthly searches, KD 0; `réparer un fichier pdf endommagé`, 110, KD 0. The mobile SERP was refreshed on 30 November and remained mixed across how-to pages, community results, video, apps and repair tools. |
+| United States | `/en/repair-pdf` | `/en/guides/how-to-repair-a-corrupted-pdf` | DataForSEO on 23 November: `repair corrupted pdf`, 260 monthly searches, KD 21; `repair damaged pdf`, 110, KD 11. The US mobile SERP was refreshed on 30 November and still mixed repair tools with how-to and community pages; the UK control was also mixed rather than purely transactional. |
+| Brazil | `/pt-br/reparar-pdf` | `/pt-br/guias/como-reparar-pdf-corrompido` | DataForSEO on 23 November: `reparar pdf corrompido`, 90 monthly searches, KD 51; `como reparar pdf corrompido`, 10, difficulty unavailable. The mobile SERP was refreshed on 30 November and remained problem-led, with guides, repair services, video/community results and an AI overview. |
+
+The articles do not promise recovery. The implementation rewrites what qpdf or the PDFium fallback can still read, refuses signed PDFs, requires a known password for protected PDFs and cannot recreate missing bytes or pages. Each localized article uses a real current-interface capture with a synthetic truncated PDF.
+
+Mexico and Spain were researched independently for `reparar pdf dañado`: DataForSEO on 23 November reported 390 monthly searches and KD 0 in Mexico, and 210 and KD 0 in Spain. The 30 November mobile refresh was mixed in both markets: Mexico retained troubleshooting and guide results alongside tools, while Spain showed guides, community pages and repair tools. No Spanish page was added because `origin/main` still has no `/es` product journey, canonical repair owner or runtime labels. The evidence supports a future Mexico-first diagnostic guide and a Spain tool owner once the Spanish locale is integrated; it does not justify an isolated untranslated article now.
